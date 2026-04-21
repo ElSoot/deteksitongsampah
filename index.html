@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Trash Dashboard</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      color: #333;
+    }
+
+    h1 {
+      margin-top: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      margin: 50px auto;
+      width: 350px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .status {
+      font-size: 28px;
+      font-weight: bold;
+      padding: 15px;
+      border-radius: 10px;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .green { background: #2ecc71; }
+    .yellow { background: #f1c40f; }
+    .red { background: #e74c3c; }
+
+    .jarak {
+      font-size: 20px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🚮 Smart Trash Monitoring</h1>
+
+<div class="card">
+  <h2>Status Tong</h2>
+  <div id="status" class="status">Loading...</div>
+
+  <div class="jarak">
+    Jarak: <span id="jarak">0</span> cm
+  </div>
+</div>
+
+<!-- Firebase v8 -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase.js"></script>
+
+<script>
+  // CONFIG FIREBASE KAMU
+  var firebaseConfig = {
+    apiKey: "AIzaSyAYBpSuxoP1dOJhAbE6cYjXPpTBs_WP9Ew",
+    databaseURL: "https://deteksitongsampah-default-rtdb.asia-southeast1.firebasedatabase.app"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+
+  var db = firebase.database();
+
+  db.ref("tong1").on("value", function(snapshot) {
+    let data = snapshot.val();
+
+    if (data) {
+      let status = data.status;
+      let jarak = data.jarak;
+
+      document.getElementById("status").innerText = status;
+      document.getElementById("jarak").innerText = jarak;
+
+      let statusDiv = document.getElementById("status");
+
+      // reset warna
+      statusDiv.className = "status";
+
+      if (status === "Kosong") {
+        statusDiv.classList.add("green");
+      } 
+      else if (status === "Setengah") {
+        statusDiv.classList.add("yellow");
+      } 
+      else if (status === "Penuh") {
+        statusDiv.classList.add("red");
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
